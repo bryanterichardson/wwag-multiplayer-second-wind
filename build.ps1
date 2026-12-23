@@ -14,7 +14,7 @@ foreach ($name in 'BepInEx','0Harmony') {
     $refs += Join-Path $BepInExCore "$name.dll"
 }
 foreach ($name in 'GGNet','UnityEngine','UnityEngine.CoreModule','netstandard','WizGun',
-    'GGUtil','GGECS','Unity.Collections','UnityEngine.InputLegacyModule','UnityEngine.IMGUIModule','GGWorldGen') {
+    'GGUtil','GGECS','Unity.Collections','UnityEngine.InputLegacyModule','UnityEngine.UI','UnityEngine.UIModule','UnityEngine.TextRenderingModule','GGWorldGen') {
     $refs += Join-Path $managed "$name.dll"
 }
 foreach ($path in @($compiler) + $refs) {

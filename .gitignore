@@ -1,0 +1,13 @@
+*.dll
+*.exe
+*.pdb
+*.zip
+*.log
+*.sav
+bin/
+obj/
+BepInEx/
+standalone/
+.vs/
+.idea/
+Thumbs.db

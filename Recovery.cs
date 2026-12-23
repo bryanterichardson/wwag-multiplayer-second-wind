@@ -43,7 +43,6 @@ static class Recovery {
         Hook(h,c,"CheckChecksum","BeforeCheck","AfterCheck");
         StableInventory.Install(h);
         installed=true;
-        Note("Automatic recovery available for compatible peers.");
     }
     static void Reset(object __instance){
         if(owner!=__instance)return;
@@ -58,8 +57,8 @@ static class Recovery {
             else manual=true;
         }
     }
-    public static void Draw(){
-        if(status!=null && (x!=null || Now<displayUntil))GUI.Box(new Rect(12,12,470,30),status);
+    public static string CurrentNotice {
+        get {return status!=null && (x!=null || Now<displayUntil) ? status : null;}
     }
     static bool Ready(){
         if(owner==null || !GameUniverse.isValid || GameUniverse.WorldsAreResetting())return false;
@@ -263,10 +262,3 @@ static class Recovery {
         }finally{buffer.Dispose();}
     }
 }
-
-
-
-
-
-
-

@@ -25,6 +25,13 @@ class HookTest {
   }
   if(n!=11)throw new Exception("Hook count "+n);
   Console.WriteLine("PASS offline recovery hooks");
+  var title=Assembly.Load("WizGun").GetType("TitleScreenMenuUI",true);
+  var flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+  var menu=title.GetMethod("OnEnable",flags);
+  var handler=plugin.GetType("SecondWind",true).GetMethod("OnTitleScreen",BindingFlags.NonPublic|BindingFlags.Static);
+  if(menu==null || handler==null || handler.GetParameters().Length!=0)
+   throw new Exception("Title screen hook missing");
+  Console.WriteLine("PASS title menu target and overlay callback present");
   Type id=Assembly.Load("WizGun").GetType("Inventory.InventoryId",true);
   var ctor=id.GetConstructor(new[]{typeof(int),typeof(uint)});
   var compare=id.GetMethod("CompareTo",new[]{id});
@@ -40,5 +47,3 @@ class HookTest {
   Console.WriteLine("PASS game InventoryId comparison across reordered keys");
  }
 }
-
-

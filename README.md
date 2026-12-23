@@ -10,7 +10,10 @@ For private, two-player co-op on Windows Steam build `14446580`. **Both players 
 
 1. Close the game. Download the **Extract-Here** ZIP from this repository's Releases page. It includes BepInEx. If you already have BepInEx 5, use the **Update** ZIP.
 2. In Steam, right-click the game and select **Manage > Browse local files**. Extract the ZIP beside `wizardwithagun.exe`.
-3. Launch through Steam and join your friend. Look for **Automatic recovery enabled** on both screens. The guest can press **F9** to test recovery.
+3. Launch through Steam. On the main menu, look in the **upper-right corner**, above your player name, for **Second Wind v0.2.4 | Enabled**. It stays visible until gameplay starts. This confirms the plugin loaded on this PC.
+4. Join your friend. A separate **Automatic recovery enabled** notice appears briefly in the **upper-left corner** when both copies pair. The guest can press **F9** to test recovery.
+
+If the badge is missing, check the active installation's BepInEx/LogOutput.log for Second Wind and any startup errors. When using a mod manager, launch the modded profile.
 
 To uninstall, close the game and delete `BepInEx\plugins\SecondWind.dll`.
 
